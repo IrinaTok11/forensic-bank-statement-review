@@ -1,0 +1,19 @@
+# ---------------------------------------------------------------------------
+# Copy this file to your dbt home and fill in your own connection:
+#   Windows:  C:\Users\<you>\.dbt\profiles.yml
+# This file (the example) stays in the repo; the real profiles.yml never does.
+# Requires the Microsoft ODBC Driver for SQL Server (17 or 18) installed.
+# ---------------------------------------------------------------------------
+forensic_review:
+  target: dev
+  outputs:
+    dev:
+      type: sqlserver
+      driver: 'ODBC Driver 17 for SQL Server'   # or 'ODBC Driver 18 for SQL Server'
+      server: 'localhost\SQLEXPRESS01'           # your instance
+      database: forensic_review
+      schema: dbo
+      trusted_connection: true   # Windows authentication (no user/password)
+      encrypt: true
+      trust_cert: true           # accept the local self-signed cert
+      threads: 1

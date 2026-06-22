@@ -1,0 +1,50 @@
+version: 2
+
+models:
+  - name: counterparty_summary
+    description: "Outflow profile per counterparty: volume, total, average, % of outflow."
+    columns:
+      - name: vendor
+        tests: [unique, not_null]
+      - name: pct_of_outflow
+        tests: [not_null]
+
+  - name: f1_concentration
+    description: "Counterparties above the concentration threshold (the P1 finding)."
+
+  - name: f2_round_numbers
+    description: "Round-number outflows - structuring signal."
+    columns:
+      - name: txn_id
+        tests: [unique, not_null]
+
+  - name: f3_duplicate_payments
+    description: "Repeated large payments to the same counterparty + amount."
+
+  - name: f4_suspicious_counterparties
+    description: "High-value / low-frequency outlier counterparties (the 4)."
+    columns:
+      - name: vendor
+        tests: [unique, not_null]
+
+  - name: f5_monthly_flows
+    description: "Monthly inflow / outflow with suspicious share."
+    columns:
+      - name: month_start
+        tests: [unique, not_null]
+
+  - name: suspicious_transactions
+    description: "The unified list of suspicious transactions, with a reason per row."
+    columns:
+      - name: txn_id
+        tests: [unique, not_null]
+
+  - name: powerbi_feed
+    description: "Flat feed Power BI binds to (built as vw_powerbi_feed)."
+    columns:
+      - name: txn_id
+        tests: [unique, not_null]
+      - name: Direction
+        tests:
+          - accepted_values:
+              values: ['IN', 'OUT']

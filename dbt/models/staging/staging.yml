@@ -1,0 +1,30 @@
+version: 2
+
+sources:
+  - name: forensic
+    schema: dbo
+    description: "Raw bank transactions loaded by the Python layer (clean_transactions.csv -> BULK INSERT)."
+    tables:
+      - name: transactions
+        description: "One row per transaction across all four banks."
+        columns:
+          - name: txn_id
+            description: "Deterministic hash; primary key."
+            tests: [unique, not_null]
+          - name: direction
+            description: "inflow or outflow."
+            tests:
+              - not_null
+              - accepted_values:
+                  values: ['inflow', 'outflow']
+          - name: debit
+            tests: [not_null]
+          - name: credit
+            tests: [not_null]
+
+models:
+  - name: stg_transactions
+    description: "Clean, typed transactions - the single entry point for all marts."
+    columns:
+      - name: txn_id
+        tests: [unique, not_null]

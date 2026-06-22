@@ -1,0 +1,23 @@
+name: 'forensic_review'
+version: '1.0.0'
+config-version: 2
+
+# Which profile (connection) in ~/.dbt/profiles.yml to use.
+profile: 'forensic_review'
+
+model-paths: ["models"]
+
+# Everything materialised as views, matching the hand-written SQL layer it replaces.
+models:
+  forensic_review:
+    staging:
+      +materialized: view
+    marts:
+      +materialized: view
+
+# Tunable detection thresholds - change once here, applied across every model.
+vars:
+  outlier_avg_min: 50000     # F4: counterparty avg payment to be a suspicious outlier
+  round_number_unit: 100000  # F2: round-number structuring unit
+  concentration_pct: 25      # F1: single-counterparty share of outflow that flags
+  large_payment_min: 50000   # F3: minimum size for the duplicate-payment check
