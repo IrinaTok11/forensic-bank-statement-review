@@ -173,6 +173,8 @@ dbt docs generate && dbt docs serve   # docs site + clickable lineage graph
 
 Power BI connects directly to `dbo.vw_powerbi_feed` (SQL Server connector) rather than a flat file, so a refresh re-runs the whole detection layer. The report keeps the KPI strip, monthly cash-flow + suspicious trend, risk-by-account ranking, top counterparties, the per-counterparty activity timeline, and the amount-vs-frequency outlier scatter. Because the heavy logic is in SQL, the DAX layer is limited to aggregation and labelling.
 
+A dashboard-only version of this case lives in [bank-transaction-analysis](https://github.com/IrinaTok11/bank-transaction-analysis).
+
 ---
 
 ## Screenshots
